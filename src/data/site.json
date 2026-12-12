@@ -23,7 +23,13 @@
         "name": "LinkedIn",
         "url": "https://www.linkedin.com/company/[GEBRUIKERSNAAM]"
       }
-    ]
+    ],
+    "form": {
+      "_note": "Maak een gratis sleutel aan op web3forms.com met het e-mailadres waar inzendingen naartoe moeten. Deze sleutel mag openbaar in de site staan.",
+      "endpoint": "https://api.web3forms.com/submit",
+      "accessKey": "[WEB3FORMS-SLEUTEL]",
+      "subject": "Nieuw bericht via de Frameworks-website"
+    }
   },
   "seo": {
     "home": {
@@ -366,7 +372,9 @@
       },
       "requiredNote": "Velden met * zijn verplicht.",
       "privacyNote": "We gebruiken je gegevens alleen om contact met je op te nemen. Lees onze",
-      "submit": "Verstuur bericht"
+      "submit": "Verstuur bericht",
+      "sending": "Bezig met versturen…",
+      "error": "Het versturen is niet gelukt. Probeer het nog eens, of app of bel ons."
     },
     "aside": {
       "title": "Liever direct contact?",
@@ -414,7 +422,7 @@
       {
         "heading": "Met wie we gegevens delen",
         "text": [
-          "Deze website draait op [PLACEHOLDER: Netlify of Vercel]. Berichten uit het contactformulier worden via [PLACEHOLDER: Netlify Forms of een andere formulierdienst] verwerkt en opgeslagen. De lettertypes worden geladen via Google Fonts, waarbij Google je IP-adres ziet. We verkopen je gegevens nooit aan anderen.",
+          "Deze website draait op Vercel. Berichten uit het contactformulier worden via Web3Forms naar onze mailbox gestuurd. De lettertypes worden geladen via Google Fonts, waarbij Google je IP-adres ziet. We verkopen je gegevens nooit aan anderen.",
           "[PLACEHOLDER: andere partijen, bijvoorbeeld je boekhoudpakket of mailprovider.]"
         ]
       },

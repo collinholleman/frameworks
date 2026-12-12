@@ -17,19 +17,19 @@ const f = c.form;
 
   <section class="section section-tight-top">
     <div class="container contact-grid">
-      <!-- Netlify Forms: Netlify herkent dit formulier tijdens de build aan data-netlify -->
+      <!-- Web3Forms: verstuurt het formulier naar de mailbox die bij de sleutel hoort (config.form in site.json) -->
       <form
         class="card contact-form"
         name="contact"
         method="POST"
-        action="/bedankt"
-        data-netlify="true"
-        netlify-honeypot="bot-field"
+        action={config.form.endpoint}
+        data-contact-form
       >
-        <input type="hidden" name="form-name" value="contact" />
-        <p class="visually-hidden">
-          <label>Vul dit veld niet in: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
-        </p>
+        <input type="hidden" name="access_key" value={config.form.accessKey} />
+        <input type="hidden" name="subject" value={config.form.subject} />
+        <input type="hidden" name="from_name" value={config.name} />
+        <!-- Spamval: echte bezoekers zien en vullen dit veld niet -->
+        <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
         <p class="form-note">{f.requiredNote}</p>
 
@@ -71,7 +71,8 @@ const f = c.form;
 
         <p class="form-note">{f.privacyNote} <a href="/privacy">privacyverklaring</a>.</p>
 
-        <button class="btn btn-primary" type="submit">{f.submit}</button>
+        <button class="btn btn-primary" type="submit" data-label={f.submit} data-sending={f.sending}>{f.submit}</button>
+        <p class="form-error" role="alert" hidden>{f.error}</p>
       </form>
 
       <aside class="contact-aside" aria-labelledby="aside-title">
@@ -91,6 +92,34 @@ const f = c.form;
 </Base>
 
 <script>
+  // Verstuurt het formulier zonder de pagina te verlaten en stuurt daarna door naar /bedankt.
+  // Zonder JavaScript werkt het formulier ook: dan toont Web3Forms zijn eigen bevestiging.
+  const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
+  if (form) {
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const error = form.querySelector<HTMLElement>('.form-error')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      error.hidden = true;
+      button.disabled = true;
+      button.textContent = button.dataset.sending ?? '';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.success === false) throw new Error(data.message || res.statusText);
+        window.location.href = '/bedankt/';
+      } catch {
+        error.hidden = false;
+        button.disabled = false;
+        button.textContent = button.dataset.label ?? '';
+      }
+    });
+  }
+
   // Kiest de juiste optie voor als iemand via een knop binnenkomt (?pakket=groei, ?pakket=proefdag, ?pakket=startersplek)
   const pakket = new URLSearchParams(location.search).get('pakket');
   const select = document.getElementById('dienst') as HTMLSelectElement | null;

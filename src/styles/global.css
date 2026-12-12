@@ -655,3 +655,9 @@ a { color: inherit; }
 }
 @keyframes rise { from { opacity: 0; transform: translateY(22px); } }
 @keyframes focus { from { opacity: 0; transform: translate(var(--fx), var(--fy)); } }
+
+.form-error {
+  padding: 14px 16px; border-radius: var(--radius-sm);
+  background: #fdecea; color: #8a1c0f; font-weight: 500;
+}
+.contact-form .btn:disabled { opacity: .7; cursor: progress; }

@@ -35,16 +35,24 @@ Zoek in je editor op `[` om alle placeholders te vinden die nog ingevuld moeten 
 
 De logobestanden staan in `public/logo/` (bijgesneden uit het aangeleverde ontwerp). De favicons (`favicon.ico`, `favicon-32.png`, `favicon-192.png`) en `apple-touch-icon.png` staan in `public/` en zijn gemaakt van het oranje beeldmerk. `public/og-image.png` is de afbeelding die verschijnt als iemand een link deelt.
 
-## Online zetten op Netlify
+## Online zetten op Vercel
 
-1. Zet het project in een Git-repository (GitHub, GitLab of Bitbucket).
-2. Log in op [Netlify](https://app.netlify.com) en kies **Add new site → Import an existing project**.
-3. Kies de repository. Netlify leest de instellingen uit `netlify.toml`:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-4. Klik op **Deploy**. Bij elke push naar de hoofdbranch wordt de site opnieuw gebouwd.
-5. Koppel je eigen domein onder **Domain management** en zet dat domein ook in `config.siteUrl`.
+De code staat op GitHub: `collinholleman/frameworks`.
 
-Het contactformulier op `/contact` werkt via Netlify Forms. Netlify herkent het formulier vanzelf tijdens de build. Inzendingen zie je in Netlify onder **Forms**. Daar stel je ook e-mailmeldingen in. Na het versturen komt de bezoeker op `/bedankt`.
+1. Log in op [Vercel](https://vercel.com) met je GitHub-account.
+2. Kies **Add New → Project** en importeer de repository `frameworks`.
+3. Vercel herkent Astro vanzelf (build command `npm run build`, output `dist`). Klik op **Deploy**.
+4. Koppel je eigen domein onder **Settings → Domains** en zet dat domein ook in `config.siteUrl`.
 
-**Let op bij Vercel:** Netlify Forms werkt alleen op Netlify. Zet je de site op Vercel, dan moet het formulier naar een andere dienst (bijvoorbeeld Formspree of Web3Forms).
+Elke push naar `main` zet Vercel automatisch online. Andere branches krijgen een eigen preview-link.
+
+## Contactformulier (Web3Forms)
+
+Het formulier op `/contact` verstuurt berichten via [Web3Forms](https://web3forms.com) naar je mailbox. Dat werkt op elke host.
+
+1. Vul op web3forms.com het e-mailadres in waar berichten naartoe moeten. Je krijgt een sleutel (access key) per mail.
+2. Zet die sleutel in `src/data/site.json` bij `config.form.accessKey`. De sleutel mag openbaar in de site staan.
+
+Na het versturen komt de bezoeker op `/bedankt`. Gaat er iets mis, dan verschijnt er een foutmelding met de vraag om te appen of te bellen.
+
+`netlify.toml` staat er nog voor het geval je ooit naar Netlify wilt. Op Vercel doet dat bestand niets.
