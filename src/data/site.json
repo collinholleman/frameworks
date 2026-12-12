@@ -27,7 +27,7 @@
     "form": {
       "_note": "Maak een gratis sleutel aan op web3forms.com met het e-mailadres waar inzendingen naartoe moeten. Deze sleutel mag openbaar in de site staan.",
       "endpoint": "https://api.web3forms.com/submit",
-      "accessKey": "[WEB3FORMS-SLEUTEL]",
+      "accessKey": "3e00bd39-6d94-479c-aa4d-e88b63f653d8",
       "subject": "Nieuw bericht via de Frameworks-website"
     }
   },
