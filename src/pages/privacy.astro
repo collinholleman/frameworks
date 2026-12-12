@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+
+const { seo, privacyPage: p } = site;
+---
+<Base title={seo.privacy.title} description={seo.privacy.description}>
+  <section class="page-hero" aria-labelledby="privacy-title">
+    <div class="container container-narrow">
+      <h1 id="privacy-title">{p.title}</h1>
+      <p class="lead">{p.updated}</p>
+    </div>
+  </section>
+
+  <section class="section section-tight-top">
+    <div class="container container-narrow prose">
+      <p class="notice">{p.notice}</p>
+      {p.sections.map((s) => (
+        <>
+          <h2>{s.heading}</h2>
+          {s.text.map((t) => <p>{t}</p>)}
+        </>
+      ))}
+    </div>
+  </section>
+</Base>

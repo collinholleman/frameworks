@@ -1,0 +1,310 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+import { whatsappUrl, phoneUrl } from '../lib/links.js';
+
+const { seo, hero, ticker, clients, services, work, starters, about, process, packages, faq, closer, config } = site;
+const wa = whatsappUrl();
+const trial = packages.trial;
+---
+<Base title={seo.home.title} description={seo.home.description}>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        {hero.announcement && (
+          <a class="announcement" href={hero.announcement.href}>
+            <span class="rec-dot rec-pulse" aria-hidden="true"></span>
+            {hero.announcement.text}
+            <span class="announcement-arrow" aria-hidden="true">→</span>
+          </a>
+        )}
+        <p class="eyebrow"><span class="rec-dot" aria-hidden="true"></span>{hero.label}</p>
+        <h1 id="hero-title">{hero.title}</h1>
+        <p class="lead">{hero.intro}</p>
+        <ul class="check-list">
+          {hero.benefits.map((b) => <li>{b}</li>)}
+        </ul>
+        <div class="button-row">
+          <a class="btn btn-primary" href={wa} rel="noopener" target="_blank">
+            {hero.primaryButton}<span class="visually-hidden"> (opent WhatsApp)</span>
+          </a>
+          <a class="btn btn-outline" href={hero.secondaryButton.href}>{hero.secondaryButton.label}</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <div class="viewfinder">
+          <span class="vf-corner vf-tl" aria-hidden="true"></span>
+          <span class="vf-corner vf-tr" aria-hidden="true"></span>
+          <span class="vf-corner vf-bl" aria-hidden="true"></span>
+          <span class="vf-corner vf-br" aria-hidden="true"></span>
+          <div class="frame-9x16">
+            {hero.video.src ? (
+              <video
+                src={hero.video.src}
+                poster={hero.video.poster || undefined}
+                autoplay
+                muted
+                loop
+                playsinline
+                aria-label={`Reel voor ${hero.video.label}`}
+              ></video>
+            ) : (
+              <div class="media-placeholder">
+                <span>{hero.video.placeholder}</span>
+              </div>
+            )}
+            <p class="frame-tag"><span class="rec-dot" aria-hidden="true"></span>{hero.video.label}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lopende band (decoratief, de diensten staan ook hieronder als tekst) -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      {[0, 1].map(() => (
+        <ul class="ticker-group">
+          {ticker.map((t) => <li>{t}<span class="rec-dot"></span></li>)}
+        </ul>
+      ))}
+    </div>
+  </div>
+
+  <!-- Klantenrij: staat uit tot er echte logo's zijn (clients.show in site.json) -->
+  {clients.show && (
+    <section class="clients" aria-labelledby="clients-title">
+      <div class="container">
+        <h2 id="clients-title" class="clients-label">{clients.label}</h2>
+        <ul class="client-logos">
+          {clients.logos.map((c) => (
+            <li>
+              {c.image ? <img src={c.image} alt={c.name} loading="lazy" /> : <span class="client-placeholder">{c.name}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <!-- Diensten -->
+  <section id="diensten" class="section" aria-labelledby="diensten-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">{services.label}</p>
+        <h2 id="diensten-title">{services.title}</h2>
+      </header>
+      <div class="card-grid cols-3">
+        {services.items.map((s, i) => (
+          <article class="card service-card">
+            <span class="card-corner" aria-hidden="true"></span>
+            <p class="card-index">0{i + 1}</p>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <ul class="tag-list">
+              {s.points.map((p) => <li>{p}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ons werk -->
+  <section id="werk" class="section section-dark" aria-labelledby="werk-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow eyebrow-dark">{work.label}</p>
+        <h2 id="werk-title">{work.title}</h2>
+        <p class="section-intro">{work.intro}</p>
+      </header>
+      <ul class="work-grid">
+        {work.items.map((w) => (
+          <li class="work-card">
+            <div class:list={['frame-9x16', { 'frame-brand': w.brand }]}>
+              {w.video ? (
+                <video src={w.video} poster={w.image || undefined} muted loop playsinline autoplay aria-label={w.alt}></video>
+              ) : w.image ? (
+                <img src={w.image} alt={w.alt} loading="lazy" />
+              ) : (
+                <div class="media-placeholder media-placeholder-dark"><span>[FOTO OF VIDEO]</span></div>
+              )}
+            </div>
+            <p class="work-client">{w.client}</p>
+            <p class="work-category">{w.category}</p>
+          </li>
+        ))}
+        <li class="work-card">
+          <a class="frame-9x16 open-card" href={work.openCard.href}>
+            <span class="vf-corner vf-tl" aria-hidden="true"></span>
+            <span class="vf-corner vf-tr" aria-hidden="true"></span>
+            <span class="vf-corner vf-bl" aria-hidden="true"></span>
+            <span class="vf-corner vf-br" aria-hidden="true"></span>
+            <span class="open-card-body">
+              <span class="open-card-title">{work.openCard.title}</span>
+              <span class="open-card-text">{work.openCard.text}</span>
+              <span class="open-card-link">{work.openCard.link} <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+        </li>
+      </ul>
+      <p class="work-link">
+        <a class="link-arrow" href={work.link.href} rel="noopener" target="_blank">
+          {work.link.label}<span aria-hidden="true">→</span><span class="visually-hidden"> (opent in nieuw venster)</span>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Wij zoeken jou -->
+  <section id="startersplekken" class="section" aria-labelledby="starters-title">
+    <div class="container">
+      <div class="starters">
+        <div class="starters-head">
+          <p class="eyebrow">{starters.label}</p>
+          <h2 id="starters-title">{starters.title}</h2>
+          <p class="starters-intro">{starters.intro}</p>
+          <p class="starters-status"><span class="rec-dot rec-pulse" aria-hidden="true"></span>{starters.status}</p>
+        </div>
+        <div class="starters-deal">
+          <div class="deal-col">
+            <h3>{starters.give.title}</h3>
+            <ul class="check-list">
+              {starters.give.items.map((i) => <li>{i}</li>)}
+            </ul>
+          </div>
+          <div class="deal-col">
+            <h3>{starters.ask.title}</h3>
+            <ul class="plain-list">
+              {starters.ask.items.map((i) => <li>{i}</li>)}
+            </ul>
+          </div>
+        </div>
+        <div class="button-row starters-actions">
+          <a class="btn btn-primary" href={starters.button.href}>{starters.button.label}</a>
+          <a class="btn btn-outline" href={wa} rel="noopener" target="_blank">
+            {starters.whatsapp}<span class="visually-hidden"> (opent WhatsApp)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wie zijn wij -->
+  <section id="over-ons" class="section section-tight-top" aria-labelledby="about-title">
+    <div class="container about-grid">
+      <div class="about-photo">
+        {about.photo ? (
+          <img src={about.photo} alt={about.photoAlt} loading="lazy" />
+        ) : (
+          <div class="media-placeholder"><span>{about.photoPlaceholder}</span></div>
+        )}
+      </div>
+      <div class="about-text">
+        <p class="eyebrow">{about.label}</p>
+        <h2 id="about-title">{about.title}</h2>
+        {about.text.map((t) => <p>{t}</p>)}
+        <p class="about-signoff">{about.signoff}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Werkwijze -->
+  <section id="werkwijze" class="section section-tight-top" aria-labelledby="werkwijze-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">{process.label}</p>
+        <h2 id="werkwijze-title">{process.title}</h2>
+      </header>
+      <ol class="steps">
+        {process.steps.map((s, i) => (
+          <li class="step">
+            <span class="step-number" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Pakketten -->
+  <section id="pakketten" class="section section-tight-top" aria-labelledby="pakketten-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow">{packages.label}</p>
+        <h2 id="pakketten-title">{packages.title}</h2>
+        <p class="section-intro">{packages.intro}</p>
+      </header>
+      <div class="card-grid cols-3 packages">
+        {packages.items.map((p) => (
+          <article class:list={['card', 'package-card', { 'is-highlight': p.highlight }]}>
+            <div class="package-top">
+              <h3>{p.name}</h3>
+              {p.badge && <span class="badge">{p.badge}</span>}
+            </div>
+            <p class="price"><span class="price-amount">{p.price}</span> <span class="price-period">{p.period}</span></p>
+            <ul class="check-list">
+              {p.features.map((f) => <li>{f}</li>)}
+            </ul>
+            <a class:list={['btn', p.highlight ? 'btn-primary' : 'btn-dark']} href={p.button.href}>{p.button.label}</a>
+          </article>
+        ))}
+      </div>
+
+      {trial && (
+        <article class="card trial-card" aria-labelledby="trial-title">
+          <div class="trial-intro">
+            <p class="trial-name">{trial.name}</p>
+            <h3 id="trial-title">{trial.title}</h3>
+            <p>{trial.text}</p>
+          </div>
+          <ul class="check-list">
+            {trial.features.map((f) => <li>{f}</li>)}
+          </ul>
+          <div class="trial-buy">
+            <p class="price"><span class="price-amount">{trial.price}</span> <span class="price-period">{trial.period}</span></p>
+            <a class="btn btn-dark" href={trial.button.href}>{trial.button.label}</a>
+          </div>
+        </article>
+      )}
+      <p class="package-note">{packages.note}</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section section-tight-top" aria-labelledby="faq-title">
+    <div class="container container-narrow">
+      <header class="section-head">
+        <p class="eyebrow">{faq.label}</p>
+        <h2 id="faq-title">{faq.title}</h2>
+      </header>
+      <div class="faq-list">
+        {faq.items.map((q) => (
+          <details class="faq-item">
+            <summary>{q.question}<span class="faq-icon" aria-hidden="true"></span></summary>
+            <p>{q.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Afsluiter -->
+  <section id="contact" class="section section-tight-top" aria-labelledby="closer-title">
+    <div class="container">
+      <div class="closer">
+        <h2 id="closer-title">{closer.title}</h2>
+        <p>{closer.text}</p>
+        <div class="button-row">
+          <a class="btn btn-dark" href={wa} rel="noopener" target="_blank">
+            {closer.button}<span class="visually-hidden"> (opent WhatsApp)</span>
+          </a>
+          <a class="closer-phone" href={phoneUrl()}>{closer.phoneLabel} {config.phone}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

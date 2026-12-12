@@ -1,0 +1,483 @@
+{
+  "config": {
+    "name": "Frameworks",
+    "siteUrl": "https://[DOMEIN]",
+    "city": "Groningen",
+    "whatsapp": "[NUMMER]",
+    "whatsappText": "Hoi Frameworks, ik wil graag eens kennismaken.",
+    "phone": "[TELEFOONNUMMER]",
+    "email": "[E-MAIL]",
+    "kvk": "[KVK-NUMMER]",
+    "address": "[ADRES]",
+    "postalCode": "[POSTCODE]",
+    "socials": [
+      {
+        "name": "Instagram",
+        "url": "https://www.instagram.com/[GEBRUIKERSNAAM]"
+      },
+      {
+        "name": "TikTok",
+        "url": "https://www.tiktok.com/@[GEBRUIKERSNAAM]"
+      },
+      {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/company/[GEBRUIKERSNAAM]"
+      }
+    ]
+  },
+  "seo": {
+    "home": {
+      "title": "Frameworks | Content en social media voor ondernemers in Groningen",
+      "description": "Frameworks maakt foto's, video's en reels voor ondernemers en het mkb in Groningen. We doen je social media en bouwen je website. Nu met startersplekken."
+    },
+    "ogImage": "/og-image.png",
+    "contact": {
+      "title": "Contact | Frameworks, content en social media in Groningen",
+      "description": "Plan een kennismaking met Frameworks. Vul het formulier in, app ons op WhatsApp of bel. We zitten in Groningen."
+    },
+    "privacy": {
+      "title": "Privacyverklaring | Frameworks",
+      "description": "Hoe Frameworks omgaat met je persoonsgegevens."
+    },
+    "thanks": {
+      "title": "Bedankt | Frameworks",
+      "description": "Je bericht is verstuurd."
+    }
+  },
+  "nav": {
+    "links": [
+      {
+        "label": "Diensten",
+        "href": "/#diensten"
+      },
+      {
+        "label": "Ons werk",
+        "href": "/#werk"
+      },
+      {
+        "label": "Startersplekken",
+        "href": "/#startersplekken"
+      },
+      {
+        "label": "Werkwijze",
+        "href": "/#werkwijze"
+      },
+      {
+        "label": "Pakketten",
+        "href": "/#pakketten"
+      }
+    ],
+    "cta": {
+      "label": "Plan een kennismaking",
+      "href": "/contact"
+    }
+  },
+  "hero": {
+    "label": "Social media & content uit Groningen",
+    "title": "Jij runt je zaak. Wij zetten het in beeld.",
+    "intro": "We maken foto's, video's en reels van jouw bedrijf, zetten ze op je socials en bouwen je website. Jij houdt je handen vrij voor je werk.",
+    "benefits": [
+      "Content op locatie",
+      "Wij plannen en plaatsen, jij keurt goed",
+      "Social media en website uit één hand"
+    ],
+    "primaryButton": "App ons op WhatsApp",
+    "secondaryButton": {
+      "label": "Bekijk ons werk",
+      "href": "#werk"
+    },
+    "video": {
+      "src": "",
+      "poster": "",
+      "placeholder": "[REEL VAN EEN KLANT]",
+      "label": "[KLANTNAAM]"
+    },
+    "announcement": {
+      "text": "We zoeken [AANTAL] ondernemers om mee te starten",
+      "href": "#startersplekken"
+    }
+  },
+  "clients": {
+    "label": "Ondernemers die met ons werken",
+    "logos": [
+      {
+        "name": "[KLANT 1]",
+        "image": ""
+      },
+      {
+        "name": "[KLANT 2]",
+        "image": ""
+      },
+      {
+        "name": "[KLANT 3]",
+        "image": ""
+      },
+      {
+        "name": "[KLANT 4]",
+        "image": ""
+      },
+      {
+        "name": "[KLANT 5]",
+        "image": ""
+      }
+    ],
+    "show": false,
+    "_note": "Zet show op true zodra er echte klantlogo's zijn."
+  },
+  "services": {
+    "label": "Diensten",
+    "title": "Wat we voor je doen",
+    "items": [
+      {
+        "title": "Content maken",
+        "text": "We komen langs en maken foto's, video's en reels op jouw locatie. Jouw zaak, jouw mensen, jouw werk. Geen stockbeeld.",
+        "points": [
+          "Foto",
+          "Video",
+          "Reels"
+        ]
+      },
+      {
+        "title": "Social media management",
+        "text": "We maken een planning, schrijven de teksten en plaatsen alles op tijd. Jij keurt goed, wij doen de rest.",
+        "points": [
+          "Planning",
+          "Teksten",
+          "Plaatsen en reageren"
+        ]
+      },
+      {
+        "title": "Websites",
+        "text": "Een snelle, heldere website in jouw stijl. Met de beelden die we toch al voor je maken.",
+        "points": [
+          "Ontwerp",
+          "Bouw",
+          "Onderhoud"
+        ]
+      }
+    ]
+  },
+  "work": {
+    "label": "Ons werk",
+    "title": "Wat we tot nu toe maakten",
+    "intro": "We zijn net begonnen, dus dit rijtje is nog kort. Dat gaan we samen veranderen.",
+    "items": [
+      {
+        "client": "[KLANTNAAM]",
+        "category": "[CATEGORIE, bijvoorbeeld Reel]",
+        "image": "",
+        "video": "",
+        "alt": "[BESCHRIJVING BEELD]"
+      },
+      {
+        "client": "Frameworks",
+        "category": "Eigen merk: logo en huisstijl",
+        "image": "/logo/beeldmerk-oranje-wit.png",
+        "video": "",
+        "alt": "Het beeldmerk van Frameworks: een F met een oranje hoekje",
+        "brand": true
+      }
+    ],
+    "openCard": {
+      "title": "Hier kan jouw zaak staan",
+      "text": "We zoeken ondernemers om mee te starten.",
+      "link": "Bekijk de startersplekken",
+      "href": "#startersplekken"
+    },
+    "link": {
+      "label": "Volg ons werk op Instagram",
+      "href": "https://www.instagram.com/[GEBRUIKERSNAAM]"
+    }
+  },
+  "process": {
+    "label": "Werkwijze",
+    "title": "Zo werken we",
+    "steps": [
+      {
+        "title": "Kennismaken",
+        "text": "We drinken koffie, bij jou of bij ons. Jij vertelt over je zaak, wij luisteren en stellen vragen."
+      },
+      {
+        "title": "Plan maken",
+        "text": "We bepalen samen wat je wilt bereiken, op welke kanalen en wat we gaan maken."
+      },
+      {
+        "title": "Content maken",
+        "text": "Op de contentdag komen we langs en leggen we alles vast. Jij gaat gewoon door met je werk."
+      },
+      {
+        "title": "Plaatsen en bijsturen",
+        "text": "We plannen en plaatsen de posts en kijken wat werkt. Wat goed loopt, doen we vaker."
+      }
+    ]
+  },
+  "packages": {
+    "label": "Pakketten",
+    "title": "Kies wat bij je past",
+    "intro": "Elk pakket is per maand. Begin klein en schaal op als het werkt.",
+    "note": "Prijzen exclusief btw",
+    "items": [
+      {
+        "name": "Start",
+        "price": "€[PRIJS]",
+        "period": "/maand",
+        "highlight": false,
+        "features": [
+          "1 platform",
+          "8 posts per maand",
+          "Halve contentdag op locatie",
+          "Inplannen en plaatsen"
+        ],
+        "button": {
+          "label": "Kies Start",
+          "href": "/contact?pakket=start"
+        }
+      },
+      {
+        "name": "Groei",
+        "price": "€[PRIJS]",
+        "period": "/maand",
+        "highlight": true,
+        "badge": "Populair",
+        "features": [
+          "2 platforms",
+          "12 posts per maand, waarvan 4 reels",
+          "Hele contentdag op locatie",
+          "Inplannen, plaatsen en reageren",
+          "Maandelijks resultatenoverzicht"
+        ],
+        "button": {
+          "label": "Kies Groei",
+          "href": "/contact?pakket=groei"
+        }
+      },
+      {
+        "name": "Compleet",
+        "price": "€[PRIJS]",
+        "period": "/maand",
+        "highlight": false,
+        "features": [
+          "Alles uit Groei",
+          "3 platforms",
+          "8 reels per maand",
+          "Website in jouw stijl",
+          "Onderhoud"
+        ],
+        "button": {
+          "label": "Kies Compleet",
+          "href": "/contact?pakket=compleet"
+        }
+      }
+    ],
+    "trial": {
+      "name": "Proefdag",
+      "title": "Eerst proberen?",
+      "text": "Boek een losse contentdag, zonder abonnement. Bevalt het, dan stap je daarna makkelijk over op een pakket.",
+      "price": "€[PRIJS]",
+      "period": "eenmalig",
+      "features": [
+        "[PLACEHOLDER: duur, bijvoorbeeld een halve dag op locatie]",
+        "[PLACEHOLDER: wat je krijgt, bijvoorbeeld X foto's en X reels]",
+        "Geen abonnement"
+      ],
+      "button": {
+        "label": "Plan een proefdag",
+        "href": "/contact?pakket=proefdag"
+      }
+    }
+  },
+  "faq": {
+    "label": "Vragen",
+    "title": "Veelgestelde vragen",
+    "items": [
+      {
+        "question": "Jullie zijn net begonnen. Waarom zou ik met jullie werken?",
+        "answer": "Omdat je onze volle aandacht krijgt. Je bent een van onze eerste klanten, dus we doen er alles aan om het goed te doen. En met een startersplek of een proefdag kun je ons eerst uitproberen."
+      },
+      {
+        "question": "Moet ik zelf nog iets doen?",
+        "answer": "Weinig. Je bent erbij bij de kennismaking en op de contentdag, en je keurt de posts goed voordat ze online gaan. De rest doen wij."
+      },
+      {
+        "question": "Werken jullie alleen in Groningen?",
+        "answer": "We zitten in Groningen. [PLACEHOLDER: werkgebied en eventuele reiskosten]"
+      },
+      {
+        "question": "Hoe lang zit ik vast aan een pakket?",
+        "answer": "[PLACEHOLDER: looptijd en opzegtermijn]"
+      },
+      {
+        "question": "Kan ik alleen een website laten maken?",
+        "answer": "[PLACEHOLDER: antwoord en voorwaarden voor een losse website]"
+      }
+    ]
+  },
+  "closer": {
+    "title": "Zullen we eens koffie drinken?",
+    "text": "Vertel ons over je zaak. Dan kijken we samen wat bij je past.",
+    "button": "App ons op WhatsApp",
+    "phoneLabel": "Of bel"
+  },
+  "footer": {
+    "tagline": "Content, social media en websites voor ondernemers.",
+    "privacy": {
+      "label": "Privacyverklaring",
+      "href": "/privacy"
+    }
+  },
+  "contactPage": {
+    "label": "Contact",
+    "title": "Plan een kennismaking",
+    "intro": "Vertel kort wie je bent en waar je mee bezig bent. We nemen zelf contact met je op om een moment te prikken.",
+    "form": {
+      "name": {
+        "label": "Naam",
+        "placeholder": ""
+      },
+      "company": {
+        "label": "Bedrijf",
+        "placeholder": ""
+      },
+      "email": {
+        "label": "E-mail",
+        "placeholder": ""
+      },
+      "phone": {
+        "label": "Telefoon",
+        "placeholder": ""
+      },
+      "service": {
+        "label": "Waar kunnen we je mee helpen?",
+        "options": [
+          "Weet ik nog niet",
+          "Startersplek",
+          "Proefdag",
+          "Content maken",
+          "Social media management",
+          "Website",
+          "Pakket Start",
+          "Pakket Groei",
+          "Pakket Compleet"
+        ]
+      },
+      "message": {
+        "label": "Bericht",
+        "placeholder": "Bijvoorbeeld: wat voor zaak je hebt en wat je wilt bereiken."
+      },
+      "requiredNote": "Velden met * zijn verplicht.",
+      "privacyNote": "We gebruiken je gegevens alleen om contact met je op te nemen. Lees onze",
+      "submit": "Verstuur bericht"
+    },
+    "aside": {
+      "title": "Liever direct contact?",
+      "text": "App of bel ons. Dat werkt vaak het snelst.",
+      "whatsapp": "App ons op WhatsApp",
+      "phoneLabel": "Bel",
+      "emailLabel": "Mail"
+    }
+  },
+  "thanksPage": {
+    "title": "Bedankt, we hebben je bericht.",
+    "text": "We nemen zo snel mogelijk contact met je op. [PLACEHOLDER: binnen hoeveel tijd]",
+    "button": "Terug naar de homepage"
+  },
+  "privacyPage": {
+    "title": "Privacyverklaring",
+    "updated": "Laatst bijgewerkt: [DATUM]",
+    "notice": "[PLACEHOLDER] Dit is een voorlopige tekst. Laat hem controleren voordat de site live gaat.",
+    "sections": [
+      {
+        "heading": "Wie zijn wij",
+        "text": [
+          "Frameworks is een contentbureau uit Groningen. We zijn verantwoordelijk voor de verwerking van de persoonsgegevens die op deze website worden verzameld.",
+          "Adres: [ADRES], [POSTCODE] Groningen. KvK-nummer: [KVK-NUMMER]. E-mail: [E-MAIL]."
+        ]
+      },
+      {
+        "heading": "Welke gegevens we verwerken",
+        "text": [
+          "Als je het contactformulier invult, ontvangen we je naam, bedrijfsnaam, e-mailadres, telefoonnummer, de dienst die je kiest en je bericht. Stuur je ons een WhatsApp-bericht of mail, dan ontvangen we de gegevens die je daarin deelt."
+        ]
+      },
+      {
+        "heading": "Waarom we die gegevens gebruiken",
+        "text": [
+          "We gebruiken je gegevens alleen om je vraag te beantwoorden en een kennismaking te plannen. We gebruiken ze niet voor nieuwsbrieven of reclame zonder dat je daar zelf om vraagt."
+        ]
+      },
+      {
+        "heading": "Hoe lang we gegevens bewaren",
+        "text": [
+          "[PLACEHOLDER: bewaartermijn, bijvoorbeeld hoe lang je contactverzoeken bewaart als er geen samenwerking uit voortkomt.]"
+        ]
+      },
+      {
+        "heading": "Met wie we gegevens delen",
+        "text": [
+          "Deze website draait op [PLACEHOLDER: Netlify of Vercel]. Berichten uit het contactformulier worden via [PLACEHOLDER: Netlify Forms of een andere formulierdienst] verwerkt en opgeslagen. De lettertypes worden geladen via Google Fonts, waarbij Google je IP-adres ziet. We verkopen je gegevens nooit aan anderen.",
+          "[PLACEHOLDER: andere partijen, bijvoorbeeld je boekhoudpakket of mailprovider.]"
+        ]
+      },
+      {
+        "heading": "Cookies",
+        "text": [
+          "Deze website plaatst zelf geen tracking- of advertentiecookies. [PLACEHOLDER: pas dit aan als je later statistieken of een pixel toevoegt.]"
+        ]
+      },
+      {
+        "heading": "Jouw rechten",
+        "text": [
+          "Je mag altijd vragen welke gegevens we van je hebben, en je mag vragen om ze aan te passen of te verwijderen. Mail daarvoor naar [E-MAIL]. Ben je het niet eens met hoe we met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens."
+        ]
+      }
+    ]
+  },
+  "starters": {
+    "label": "Startersplekken",
+    "title": "Wij zoeken jou.",
+    "intro": "Frameworks is net begonnen. We zoeken [AANTAL] ondernemers uit Groningen die het met ons willen proberen. Jij krijgt content tegen een starterstarief, wij krijgen de kans om te laten zien wat we kunnen.",
+    "status": "Nog [AANTAL] plekken open",
+    "give": {
+      "title": "Wat jij krijgt",
+      "items": [
+        "[PLACEHOLDER: starterstarief, bijvoorbeeld X% korting] de eerste [AANTAL] maanden",
+        "Een contentdag op jouw locatie",
+        "Wij plannen en plaatsen, jij keurt goed",
+        "Onze volle aandacht: je bent een van onze eerste klanten"
+      ]
+    },
+    "ask": {
+      "title": "Wat wij vragen",
+      "items": [
+        "Dat we het werk mogen laten zien op onze site en socials",
+        "Eerlijke feedback, ook als iets beter kan",
+        "Een korte review als je tevreden bent"
+      ]
+    },
+    "button": {
+      "label": "Meld je aan voor een startersplek",
+      "href": "/contact?pakket=startersplek"
+    },
+    "whatsapp": "Of app ons"
+  },
+  "about": {
+    "label": "Wie zijn wij",
+    "title": "De mensen achter de camera",
+    "photo": "",
+    "photoPlaceholder": "[FOTO VAN JULLIE]",
+    "photoAlt": "[BESCHRIJVING FOTO, bijvoorbeeld: de oprichters van Frameworks in Groningen]",
+    "text": [
+      "Wij zijn [NAMEN]. [PLACEHOLDER: twee of drie zinnen over wie jullie zijn en wat jullie achtergrond is.]",
+      "[PLACEHOLDER: waarom jullie Frameworks begonnen en wat jullie voor ondernemers willen betekenen.]"
+    ],
+    "signoff": "Je werkt bij ons altijd met dezelfde mensen. Geen accountmanager ertussen."
+  },
+  "ticker": [
+    "Foto",
+    "Video",
+    "Reels",
+    "Social media",
+    "Websites",
+    "Uit Groningen"
+  ]
+}

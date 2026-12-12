@@ -1,0 +1,125 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+
+const { title, description, ogImage = site.seo.ogImage, noindex = false } = Astro.props;
+const { config } = site;
+const base = config.siteUrl.replace(/\/$/, '');
+const canonical = base + Astro.url.pathname;
+const ogImageUrl = base + ogImage;
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: config.name,
+  description: site.seo.home.description,
+  url: base + '/',
+  image: ogImageUrl,
+  logo: base + '/logo/beeldmerk-oranje-zwart.png',
+  telephone: config.phone,
+  email: config.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: config.address,
+    postalCode: config.postalCode,
+    addressLocality: config.city,
+    addressCountry: 'NL',
+  },
+  areaServed: { '@type': 'City', name: config.city },
+  sameAs: config.socials.map((s) => s.url),
+};
+---
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#F3F1EC" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_NL" />
+    <meta property="og:site_name" content={config.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Naar de inhoud</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Scroll-reveal: elementen schuiven zacht in beeld. Zonder JS of met "minder beweging" staat alles gewoon stil.
+      const selectors = [
+        '.section-head', '.service-card', '.work-card', '.work-link', '.starters', '.about-photo',
+        '.about-text', '.step', '.package-card', '.trial-card', '.faq-item', '.closer',
+        '.page-hero .container', '.contact-form', '.contact-aside', '.prose > *',
+      ].join(',');
+      const targets = [...document.querySelectorAll<HTMLElement>(selectors)];
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduce || !('IntersectionObserver' in window)) {
+        targets.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        targets.forEach((el) => {
+          el.setAttribute('data-reveal', '');
+          const siblings = [...(el.parentElement?.children ?? [])].filter((c) => c.matches(selectors));
+          el.style.setProperty('--d', `${Math.min(siblings.indexOf(el), 5) * 0.08}s`);
+        });
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0 }
+        );
+        targets.forEach((el) => io.observe(el));
+      }
+
+      // Lijntje onder de menubalk zodra je scrollt
+      const header = document.querySelector('.site-header');
+      const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 8);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    </script>
+  </body>
+</html>

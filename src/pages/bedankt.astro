@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
+
+const { seo, thanksPage: t } = site;
+---
+<Base title={seo.thanks.title} description={seo.thanks.description} noindex>
+  <section class="page-hero thanks" aria-labelledby="thanks-title">
+    <div class="container container-narrow">
+      <span class="rec-dot thanks-dot" aria-hidden="true"></span>
+      <h1 id="thanks-title">{t.title}</h1>
+      <p class="lead">{t.text}</p>
+      <a class="btn btn-dark" href="/">{t.button}</a>
+    </div>
+  </section>
+</Base>
