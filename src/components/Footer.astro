@@ -1,13 +1,13 @@
 ---
 import site from '../data/site.json';
-import { mailUrl } from '../lib/links.js';
+import { mailUrl, filled } from '../lib/links.js';
 const { config, footer } = site;
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-brand">
-      <a href="/" aria-label="Frameworks, naar de homepage">
+      <a href="/" aria-label="Frameworks, naar de homepage" translate="no">
         <img src="/logo/woordmerk-oranje-wit.png" alt="frameworks" width="640" height="89" />
       </a>
       <p>{footer.tagline}</p>
@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
 
     <dl class="footer-details">
       <div><dt>Plaats</dt><dd>{config.city}</dd></div>
-      <div><dt>E-mail</dt><dd><a href={mailUrl()}>{config.email}</a></dd></div>
+      <div><dt>E-mail</dt><dd>{filled(config.email) ? <a href={mailUrl()}>{config.email}</a> : config.email}</dd></div>
       <div><dt>KvK</dt><dd>{config.kvk}</dd></div>
     </dl>
 
@@ -27,7 +27,7 @@ const year = new Date().getFullYear();
   </div>
   <div class="container">
     <div class="footer-bottom">
-      <p>© {year} {config.name}</p>
+      <p>© {year} <span translate="no">{config.name}</span></p>
       <a href={footer.privacy.href}>{footer.privacy.label}</a>
     </div>
   </div>

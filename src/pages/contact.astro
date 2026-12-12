@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import { whatsappUrl, phoneUrl, mailUrl } from '../lib/links.js';
+import { whatsappUrl, phoneUrl, mailUrl, filled } from '../lib/links.js';
 
 const { seo, contactPage: c, config } = site;
 const f = c.form;
@@ -47,7 +47,7 @@ const f = c.form;
         <div class="field-row">
           <div class="field">
             <label for="email">{f.email.label} <span aria-hidden="true">*</span></label>
-            <input id="email" name="email" type="email" autocomplete="email" required />
+            <input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required />
           </div>
           <div class="field">
             <label for="telefoon">{f.phone.label}</label>
@@ -72,7 +72,7 @@ const f = c.form;
         <p class="form-note">{f.privacyNote} <a href="/privacy">privacyverklaring</a>.</p>
 
         <button class="btn btn-primary" type="submit" data-label={f.submit} data-sending={f.sending}>{f.submit}</button>
-        <p class="form-error" role="alert" hidden>{f.error}</p>
+        <p class="form-error" role="alert" tabindex="-1" hidden>{f.error}</p>
       </form>
 
       <aside class="contact-aside" aria-labelledby="aside-title">
@@ -82,8 +82,8 @@ const f = c.form;
           {c.aside.whatsapp}<span class="visually-hidden"> (opent WhatsApp)</span>
         </a>
         <dl class="contact-list">
-          <div><dt>{c.aside.phoneLabel}</dt><dd><a href={phoneUrl()}>{config.phone}</a></dd></div>
-          <div><dt>{c.aside.emailLabel}</dt><dd><a href={mailUrl()}>{config.email}</a></dd></div>
+          <div><dt>{c.aside.phoneLabel}</dt><dd>{filled(config.phone) ? <a href={phoneUrl()}>{config.phone}</a> : config.phone}</dd></div>
+          <div><dt>{c.aside.emailLabel}</dt><dd>{filled(config.email) ? <a href={mailUrl()}>{config.email}</a> : config.email}</dd></div>
           <div><dt>Plaats</dt><dd>{config.city}</dd></div>
         </dl>
       </aside>
@@ -114,6 +114,7 @@ const f = c.form;
         window.location.href = '/bedankt/';
       } catch {
         error.hidden = false;
+        error.focus();
         button.disabled = false;
         button.textContent = button.dataset.label ?? '';
       }

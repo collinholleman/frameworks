@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
-import { whatsappUrl, phoneUrl } from '../lib/links.js';
+import { whatsappUrl, phoneUrl, filled } from '../lib/links.js';
 
 const { seo, hero, ticker, clients, services, work, starters, about, process, packages, faq, closer, config } = site;
 const wa = whatsappUrl();
@@ -41,15 +41,22 @@ const trial = packages.trial;
           <span class="vf-corner vf-br" aria-hidden="true"></span>
           <div class="frame-9x16">
             {hero.video.src ? (
+              <>
               <video
                 src={hero.video.src}
                 poster={hero.video.poster || undefined}
-                autoplay
+                data-autoplay
                 muted
                 loop
                 playsinline
+                preload="metadata"
                 aria-label={`Reel voor ${hero.video.label}`}
               ></video>
+              <button class="media-toggle" type="button" aria-pressed="false" data-video-toggle>
+                <span class="media-toggle-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Video pauzeren</span>
+              </button>
+              </>
             ) : (
               <div class="media-placeholder">
                 <span>{hero.video.placeholder}</span>
@@ -62,15 +69,19 @@ const trial = packages.trial;
     </div>
   </section>
 
-  <!-- Lopende band (decoratief, de diensten staan ook hieronder als tekst) -->
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
+  <!-- Lopende band (decoratief, de diensten staan ook hieronder als tekst). De knop zet hem stil. -->
+  <div class="ticker">
+    <div class="ticker-track" aria-hidden="true">
       {[0, 1].map(() => (
         <ul class="ticker-group">
           {ticker.map((t) => <li>{t}<span class="rec-dot"></span></li>)}
         </ul>
       ))}
     </div>
+    <button class="media-toggle ticker-toggle" type="button" aria-pressed="false" data-ticker-toggle>
+      <span class="media-toggle-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Lopende band pauzeren</span>
+    </button>
   </div>
 
   <!-- Klantenrij: staat uit tot er echte logo's zijn (clients.show in site.json) -->
@@ -81,7 +92,7 @@ const trial = packages.trial;
         <ul class="client-logos">
           {clients.logos.map((c) => (
             <li>
-              {c.image ? <img src={c.image} alt={c.name} loading="lazy" /> : <span class="client-placeholder">{c.name}</span>}
+              {c.image ? <img src={c.image} alt={c.name} width={c.width ?? 160} height={c.height ?? 60} loading="lazy" decoding="async" /> : <span class="client-placeholder">{c.name}</span>}
             </li>
           ))}
         </ul>
@@ -125,9 +136,15 @@ const trial = packages.trial;
           <li class="work-card">
             <div class:list={['frame-9x16', { 'frame-brand': w.brand }]}>
               {w.video ? (
-                <video src={w.video} poster={w.image || undefined} muted loop playsinline autoplay aria-label={w.alt}></video>
+                <>
+                <video src={w.video} poster={w.image || undefined} muted loop playsinline data-autoplay preload="metadata" aria-label={w.alt}></video>
+                <button class="media-toggle" type="button" aria-pressed="false" data-video-toggle>
+                  <span class="media-toggle-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Video pauzeren</span>
+                </button>
+                </>
               ) : w.image ? (
-                <img src={w.image} alt={w.alt} loading="lazy" />
+                <img src={w.image} alt={w.alt} width={w.width ?? 1080} height={w.height ?? 1920} loading="lazy" decoding="async" />
               ) : (
                 <div class="media-placeholder media-placeholder-dark"><span>[FOTO OF VIDEO]</span></div>
               )}
@@ -197,7 +214,7 @@ const trial = packages.trial;
     <div class="container about-grid">
       <div class="about-photo">
         {about.photo ? (
-          <img src={about.photo} alt={about.photoAlt} loading="lazy" />
+          <img src={about.photo} alt={about.photoAlt} width={about.photoWidth ?? 800} height={about.photoHeight ?? 1000} loading="lazy" decoding="async" />
         ) : (
           <div class="media-placeholder"><span>{about.photoPlaceholder}</span></div>
         )}
@@ -302,9 +319,34 @@ const trial = packages.trial;
           <a class="btn btn-dark" href={wa} rel="noopener" target="_blank">
             {closer.button}<span class="visually-hidden"> (opent WhatsApp)</span>
           </a>
-          <a class="closer-phone" href={phoneUrl()}>{closer.phoneLabel} {config.phone}</a>
+          {filled(config.phone)
+            ? <a class="closer-phone" href={phoneUrl()}>{closer.phoneLabel} {config.phone}</a>
+            : <span class="closer-phone">{closer.phoneLabel} {config.phone}</span>}
         </div>
       </div>
     </div>
   </section>
 </Base>
+
+<script>
+  // Lopende band: de knop zet hem stil en weer aan
+  const tickerToggle = document.querySelector<HTMLButtonElement>('[data-ticker-toggle]');
+  tickerToggle?.addEventListener('click', () => {
+    const paused = tickerToggle.getAttribute('aria-pressed') !== 'true';
+    tickerToggle.setAttribute('aria-pressed', String(paused));
+    tickerToggle.closest('.ticker')?.classList.toggle('is-paused', paused);
+  });
+
+  // Video's spelen alleen vanzelf af als de bezoeker geen "minder beweging" heeft ingesteld.
+  // Zonder JS blijven ze stil op de eerste beeld/poster staan.
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((video) => {
+    const button = video.parentElement?.querySelector<HTMLButtonElement>('[data-video-toggle]');
+    const sync = () => button?.setAttribute('aria-pressed', String(video.paused));
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    button?.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+    if (reduceMotion) sync();
+    else video.play().catch(sync);
+  });
+</script>

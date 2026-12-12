@@ -3,6 +3,7 @@ import '../styles/global.css';
 import site from '../data/site.json';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { filled } from '../lib/links.js';
 
 interface Props {
   title: string;
@@ -17,25 +18,31 @@ const base = config.siteUrl.replace(/\/$/, '');
 const canonical = base + Astro.url.pathname;
 const ogImageUrl = base + ogImage;
 
+// Alleen ingevulde velden: placeholders zoals [TELEFOONNUMMER] horen niet in de gegevens voor Google
+const pick = (obj) => Object.fromEntries(Object.entries(obj).filter(([, v]) => typeof v !== 'string' || filled(v)));
+const address = pick({
+  '@type': 'PostalAddress',
+  streetAddress: config.address,
+  postalCode: config.postalCode,
+  addressLocality: config.city,
+  addressCountry: 'NL',
+});
+const sameAs = config.socials.map((s) => s.url).filter(filled);
 const localBusiness = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: config.name,
-  description: site.seo.home.description,
-  url: base + '/',
-  image: ogImageUrl,
-  logo: base + '/logo/beeldmerk-oranje-zwart.png',
-  telephone: config.phone,
-  email: config.email,
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: config.address,
-    postalCode: config.postalCode,
-    addressLocality: config.city,
-    addressCountry: 'NL',
-  },
+  ...pick({
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: config.name,
+    description: site.seo.home.description,
+    url: base + '/',
+    image: ogImageUrl,
+    logo: base + '/logo/beeldmerk-oranje-zwart.png',
+    telephone: config.phone,
+    email: config.email,
+  }),
+  address,
   areaServed: { '@type': 'City', name: config.city },
-  sameAs: config.socials.map((s) => s.url),
+  ...(sameAs.length ? { sameAs } : {}),
 };
 ---
 <!doctype html>
@@ -114,6 +121,28 @@ const localBusiness = {
         );
         targets.forEach((el) => io.observe(el));
       }
+
+      // Merknaam niet laten vertalen (Chrome maakt van "Frameworks" anders soms "Kaders")
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+        acceptNode: (n) =>
+          n.nodeValue?.includes('Frameworks') && !n.parentElement?.closest('script, style, [translate="no"]')
+            ? NodeFilter.FILTER_ACCEPT
+            : NodeFilter.FILTER_REJECT,
+      });
+      const brandNodes: Text[] = [];
+      while (walker.nextNode()) brandNodes.push(walker.currentNode as Text);
+      brandNodes.forEach((node) => {
+        const parts = node.nodeValue!.split(/(Frameworks)/);
+        node.replaceWith(
+          ...parts.map((part) => {
+            if (part !== 'Frameworks') return part;
+            const span = document.createElement('span');
+            span.translate = false;
+            span.textContent = part;
+            return span;
+          })
+        );
+      });
 
       // Lijntje onder de menubalk zodra je scrollt
       const header = document.querySelector('.site-header');

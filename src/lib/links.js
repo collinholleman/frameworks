@@ -9,3 +9,6 @@ export const whatsappUrl = () =>
 
 export const phoneUrl = () => `tel:${config.phone.replace(/[^\d+]/g, '') || config.phone}`;
 export const mailUrl = () => `mailto:${config.email}`;
+
+// Is een veld echt ingevuld? Waarden met [HAKEN] zijn nog placeholders en komen niet in links of structured data.
+export const filled = (v) => typeof v === 'string' && v.trim() !== '' && !/\[[^\]]*\]/.test(v);

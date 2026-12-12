@@ -4,7 +4,7 @@ const { nav } = site;
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="header-logo" href="/" aria-label="Frameworks, naar de homepage">
+    <a class="header-logo" href="/" aria-label="Frameworks, naar de homepage" translate="no">
       <img src="/logo/woordmerk-oranje-zwart.png" alt="frameworks" width="640" height="89" />
     </a>
 
@@ -37,6 +37,8 @@ const { nav } = site;
       toggle.setAttribute('aria-expanded', String(open));
       nav.classList.toggle('is-open', open);
       document.body.classList.toggle('menu-open', open);
+      // Zolang het menu open is, kun je niet naar de pagina erachter tabben
+      document.querySelectorAll<HTMLElement>('main, .site-footer, .skip-link').forEach((el) => (el.inert = open));
     };
     toggle.addEventListener('click', () =>
       setOpen(toggle.getAttribute('aria-expanded') !== 'true')

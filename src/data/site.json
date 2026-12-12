@@ -182,6 +182,8 @@
         "image": "/logo/beeldmerk-oranje-wit.png",
         "video": "",
         "alt": "Het beeldmerk van Frameworks: een F met een oranje hoekje",
+        "width": 960,
+        "height": 960,
         "brand": true
       }
     ],
@@ -369,7 +371,7 @@
       },
       "message": {
         "label": "Bericht",
-        "placeholder": "Bijvoorbeeld: wat voor zaak je hebt en wat je wilt bereiken."
+        "placeholder": "Bijvoorbeeld: wat voor zaak je hebt en wat je wilt bereiken…"
       },
       "requiredNote": "Velden met * zijn verplicht.",
       "privacyNote": "We gebruiken je gegevens alleen om contact met je op te nemen. Lees onze",
