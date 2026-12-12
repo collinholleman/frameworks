@@ -1,7 +1,7 @@
 {
   "config": {
     "name": "Frameworks",
-    "siteUrl": "https://[DOMEIN]",
+    "siteUrl": "https://frameworks-smoky.vercel.app",
     "city": "Groningen",
     "whatsapp": "[NUMMER]",
     "whatsappText": "Hoi Frameworks, ik wil graag eens kennismaken.",
@@ -29,7 +29,8 @@
       "endpoint": "https://api.web3forms.com/submit",
       "accessKey": "3e00bd39-6d94-479c-aa4d-e88b63f653d8",
       "subject": "Nieuw bericht via de Frameworks-website"
-    }
+    },
+    "_siteUrlNote": "Vervang door je eigen domein (bijvoorbeeld https://www.frameworks.nl) zodra dat aan Vercel gekoppeld is."
   },
   "seo": {
     "home": {
